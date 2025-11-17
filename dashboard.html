@@ -4,205 +4,252 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Dashboard</title>
+
     <link rel="stylesheet" href="css/home.css">
+
+    <!-- Favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
-<link rel="manifest" href="assets/favicon_io/site.webmanifest">
-    <!DOCTYPE html>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="assets/favicon_io/site.webmanifest">
+
 <style>
 :root {
-    --primary-color: #f28888;   
-    --secondary-color: #e0edf7; 
-    --primary-text: #000000;    
-    --primary-bg: #ff6f61;   
-    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --primary: #ff7a7a;
+    --primary-dark: #e35c5c;
+    --soft-bg: #fff5f5;
+    --text-dark: #222;
+    --text-light: #555;
+    --card-bg: #ffffff;
+    --radius: 14px;
+    --shadow: 0 6px 18px rgba(0,0,0,0.08);
+    --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* --- Header --- */
+/* HEADER */
 header {
+    background: var(--primary);
+    padding: 18px 50px;
+    color: #fff;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 50px;
-    background: var(--primary-color);
-    color: white;
-    font-family: var(--font-family);
-    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow);
 }
 
 header h1 {
+    font-size: 32px;
     margin: 0;
-    font-size: 36px;
     font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
-header nav {
-    display: flex;
-    gap: 20px;
-}
-
-header nav a {
-    color: white;
+nav a {
+    color: #fff;
+    margin-left: 20px;
+    padding: 10px 20px;
     text-decoration: none;
     font-weight: 600;
-    padding: 8px 18px;
-    border-radius: 20px;
-    transition: 0.2s;
+    border-radius: 25px;
+    transition: 0.3s;
 }
 
-header nav a:hover {
-    background: var(--primary-bg);
-    text-decoration: none;
+nav a:hover {
+    background: var(--primary-dark);
 }
 
-/* --- Dashboard Container --- */
+/* DASHBOARD */
 .dashboard-container {
-    width: 95%;
-    max-width: 1100px;
-    margin: 30px auto;
-    font-family: var(--font-family);
-    color: var(--primary-text);
+    width: 92%;
+    max-width: 1200px;
+    margin: 40px auto;
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 35px;
 }
 
-/* --- Profile Card --- */
+/* PROFILE CARD */
 .profile-section {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     display: flex;
-    flex-wrap: wrap;
-    background: var(--secondary-color);
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
-    gap: 30px;
+    gap: 40px;
     align-items: center;
+    flex-wrap: wrap;
+    border: 1px solid #f3dcdc;
 }
 
 .profile-photo img {
     width: 160px;
     height: 160px;
+    border-radius: var(--radius);
     object-fit: cover;
-    border-radius: 12px;
-    border: 2px solid #ccc;
-}
-
-.profile-info {
-    flex: 1 1 300px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    border: 3px solid var(--primary);
 }
 
 .profile-info h2 {
     margin: 0;
-    font-size: 30px;
+    font-size: 28px;
+    color: var(--text-dark);
     font-weight: 700;
-    color: #000;
 }
 
 .profile-info p {
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.6;
-    color: #000;
+    margin: 6px 0;
+    color: var(--text-light);
+    font-size: 16px;
 }
 
-.profile-info p strong {
-    font-weight: 600;
-    color: #000;
+.profile-info strong {
+    color: var(--text-dark);
 }
 
-/* Edit Profile Button */
+/* EDIT BUTTON */
 .edit-profile {
     text-align: center;
 }
 
 .edit-profile-btn {
-    background: var(--primary-color);
-    color: white;
-    padding: 14px 36px;
-    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 40px;
+    border-radius: 30px;
+    font-size: 18px;
     font-weight: 700;
-    font-size: 17px;
     text-decoration: none;
-    transition: 0.2s;
+    transition: 0.28s ease-in-out;
 }
 
 .edit-profile-btn:hover {
-    background: var(--primary-bg);
+    background: var(--primary-dark);
+    transform: translateY(-2px);
 }
 
-/* --- Order History --- */
+/* ORDER HISTORY */
 .order-history {
-    background: var(--secondary-color);
+    background: var(--card-bg);
     padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #f3dcdc;
 }
 
 .order-history h3 {
-    margin-top: 0;
-    font-size: 26px;
-    font-weight: 700;
-    margin-bottom: 15px;
+    font-size: 24px;
+    color: var(--text-dark);
+    margin-bottom: 20px;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 16px;
+}
+
+thead {
+    background: var(--primary);
+    color: #fff;
 }
 
 th, td {
-    padding: 14px 16px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-    color: #000; /* all table text black */
+    padding: 14px;
+    font-size: 16px;
 }
 
-th {
-    background: #d96f6f; 
-    color: rgb(238, 104, 104);
-    font-weight: 700;
-    text-transform: uppercase;
+tbody tr {
+    border-bottom: 1px solid #eee;
+    transition: 0.2s;
 }
 
-tr:hover {
-    background: #ffdede; 
+tbody tr:hover {
+    background: #ffe5e5;
 }
 
-/* --- Responsive --- */
+/* FOOTER */
+.site-footer {
+    background: #fdf2f2;
+    padding: 50px 30px 20px;
+    margin-top: 40px;
+    border-top: 2px solid #ffbaba;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+}
+
+.footer-column h3 {
+    margin-bottom: 12px;
+    color: var(--primary-dark);
+}
+
+.footer-column ul {
+    padding: 0;
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+    text-decoration: none;
+    color: var(--text-light);
+}
+
+.footer-column a:hover {
+    color: var(--primary-dark);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    color: var(--text-light);
+}
+
+/* RESPONSIVE */
 @media(max-width: 900px) {
-    .profile-section {
+    header {
         flex-direction: column;
+        gap: 15px;
         text-align: center;
     }
 
-    .profile-photo img {
-        margin-bottom: 15px;
+    nav a {
+        margin: 5px;
+    }
+
+    .profile-section {
+        text-align: center;
+        justify-content: center;
     }
 }
 </style>
+
 </head>
+
 <body>
 
 <header>
     <h1>User Dashboard</h1>
     <nav>
         <a href="index.html">Home</a>
-
         <a href="#logout">Logout</a>
     </nav>
 </header>
 
 <div class="dashboard-container">
+    
     <!-- Profile Card -->
     <div class="profile-section">
         <div class="profile-photo">
             <img src="images/user.jpg" alt="User Photo">
         </div>
+
         <div class="profile-info">
             <h2>Riya Sharma</h2>
             <p><strong>Email:</strong> riyasharma112@gmail.com</p>
@@ -212,7 +259,7 @@ tr:hover {
         </div>
     </div>
 
-    <!-- Edit Profile Button -->
+    <!-- Edit Profile -->
     <div class="edit-profile">
         <a href="editprofile.html" class="edit-profile-btn">Edit Profile</a>
     </div>
@@ -220,6 +267,7 @@ tr:hover {
     <!-- Order History -->
     <section class="order-history">
         <h3>Order History</h3>
+
         <table>
             <thead>
                 <tr>
@@ -229,24 +277,27 @@ tr:hover {
                     <th>Total</th>
                 </tr>
             </thead>
+
             <tbody>
                 <tr>
                     <td>10234</td>
                     <td>2024-09-15</td>
                     <td>Shipped</td>
-                    <td>5000.00</td>
+                    <td>₹5,000.00</td>
                 </tr>
+
                 <tr>
                     <td>10233</td>
                     <td>2024-08-10</td>
                     <td>Delivered</td>
-                    <td>755.00</td>
+                    <td>₹755.00</td>
                 </tr>
+
                 <tr>
                     <td>10232</td>
                     <td>2024-07-22</td>
                     <td>Pending</td>
-                    <td>500.00</td>
+                    <td>₹500.00</td>
                 </tr>
             </tbody>
         </table>
@@ -254,46 +305,43 @@ tr:hover {
 </div>
 
 <footer class="site-footer">
-        <div class="footer-container">
-            <div class="footer-column">
-                <h3>GiftMyWay</h3>
-                <p>Your one-stop shop for unique and personalized gifts. Find the perfect present for men, women, kids, and every special occasion.</p>
-            </div>
+    <div class="footer-container">
 
-            <div class="footer-column">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="dashboard.html">Dashboard</a></li>
-                    <li><a href="cart.html">Cart</a></li>
-                    <li><a href="#customize">Customize a Gift</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-column">
-                <h3>Contact Us</h3>
-                <p><i class="fas fa-map-marker-alt"></i> 123 Gift Lane, New Delhi, India</p>
-                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
-                <p><i class="fas fa-envelope"></i> support@giftmyway.com</p>
-            </div>
-
-            <div class="footer-column">
-                <h3>Follow Us</h3>
-                <p>Get a-glimpse of our new arrivals and special offers.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
-                </div>
-            </div>
+        <div class="footer-column">
+            <h3>GiftMyWay</h3>
+            <p>Your one-stop shop for unique and personalized gifts for every occasion.</p>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 GiftMyWay. All rights reserved.</p>
-        </div>
-    </footer>
 
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3>Contact</h3>
+            <p>123 Gift Lane, New Delhi</p>
+            <p>+91 98765 43210</p>
+            <p>support@giftmyway.com</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Follow Us</h3>
+            <p>Stay updated on new arrivals & offers.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 GiftMyWay | All rights reserved.</p>
+    </div>
+</footer>
 
 </body>
 </html>
+
+
 
